@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AstroPips — Trading con precisión</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04070F;--bg2:#080E1C;--surface:#0D1628;--surface2:#111E35;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.04);
+  --gold:#F5C842;--gold2:#E8A820;
+  --cyan:#3ECFFF;--cyan2:#2BA8D8;
+  --purple:#7B5FFF;--purple2:#5A3FD8;
+  --success:#22D9A0;--danger:#FF5F7E;
+  --text:#EEF2FF;--muted:#8892AA;--muted2:#5A6478;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(4,7,15,0.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--cyan),var(--purple));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff}
+.nav-logo-name{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--text)}
+.nav-logo-name span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.15s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#04070F;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;padding:9px 20px;border-radius:8px;text-decoration:none;transition:all 0.15s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(62,207,255,0.3)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:120px 32px 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-glow1{position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(62,207,255,0.08) 0%,transparent 65%)}
+.hero-glow2{position:absolute;bottom:0;left:0;width:600px;height:600px;background:radial-gradient(circle,rgba(123,95,255,0.06) 0%,transparent 65%)}
+.hero-glow3{position:absolute;top:20%;right:0;width:400px;height:400px;background:radial-gradient(circle,rgba(245,200,66,0.05) 0%,transparent 65%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,black 20%,transparent 80%)}
+.hero-content{position:relative;z-index:1;max-width:820px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(62,207,255,0.08);border:1px solid rgba(62,207,255,0.2);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:500;color:var(--cyan);text-transform:uppercase;letter-spacing:1px;margin-bottom:28px}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite}
+.hero-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(42px,7vw,80px);letter-spacing:-2px;line-height:1.05;margin-bottom:24px}
+.hero-title .line1{display:block;color:var(--text)}
+.hero-title .accent-gold{color:var(--gold)}
+.hero-title .accent-cyan{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:18px;color:var(--muted);font-weight:300;max-width:560px;margin:0 auto 40px;line-height:1.7}
+.hero-ctas{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:60px}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#04070F;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;padding:14px 32px;border-radius:10px;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(62,207,255,0.35)}
+.btn-secondary{background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text);font-family:'Syne',sans-serif;font-weight:600;font-size:15px;padding:14px 32px;border-radius:10px;text-decoration:none;transition:all 0.2s}
+.btn-secondary:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15)}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:40px;padding-top:20px;border-top:1px solid var(--border2)}
+.hero-stat{text-align:center}
+.hero-stat-val{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;letter-spacing:-1px;color:var(--text)}
+.hero-stat-val span{color:var(--gold)}
+.hero-stat-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-top:2px}
+
+/* SECTIONS */
+section{padding:100px 32px}
+.container{max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--cyan);font-weight:600;margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-1px;line-height:1.1;margin-bottom:16px}
+.section-sub{font-size:17px;color:var(--muted);font-weight:300;max-width:560px;line-height:1.7}
+
+/* TICKER */
+.ticker-wrap{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;overflow:hidden;position:relative}
+.ticker-wrap::before,.ticker-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2}
+.ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.ticker-track{display:flex;gap:48px;animation:ticker 30s linear infinite;width:max-content}
+.ticker-item{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px;font-weight:500}
+.ticker-dot{width:6px;height:6px;border-radius:50%}
+.ticker-dot.up{background:var(--success)}
+.ticker-dot.dn{background:var(--danger)}
+.ticker-name{color:var(--muted)}
+.ticker-val{color:var(--text);font-family:monospace}
+.ticker-pct.up{color:var(--success)}
+.ticker-pct.dn{color:var(--danger)}
+
+/* PRODUCTOS */
+.productos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:60px}
+.producto-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.25s;position:relative}
+.producto-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.12);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.producto-card.featured{border-color:rgba(245,200,66,0.3)}
+.producto-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.producto-card.cyan-card{border-color:rgba(62,207,255,0.2)}
+.producto-card.cyan-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.producto-card.purple-card{border-color:rgba(123,95,255,0.2)}
+.producto-card.purple-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.producto-inner{padding:28px}
+.producto-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+.icon-gold{background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.2)}
+.icon-cyan{background:rgba(62,207,255,0.1);border:1px solid rgba(62,207,255,0.2)}
+.icon-purple{background:rgba(123,95,255,0.1);border:1px solid rgba(123,95,255,0.2)}
+.icon-green{background:rgba(34,217,160,0.1);border:1px solid rgba(34,217,160,0.2)}
+.producto-tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;padding:3px 10px;border-radius:20px;font-weight:600;margin-bottom:12px}
+.tag-gold{background:rgba(245,200,66,0.1);color:var(--gold);border:1px solid rgba(245,200,66,0.2)}
+.tag-cyan{background:rgba(62,207,255,0.1);color:var(--cyan);border:1px solid rgba(62,207,255,0.2)}
+.tag-purple{background:rgba(123,95,255,0.1);color:var(--purple);border:1px solid rgba(123,95,255,0.2)}
+.tag-green{background:rgba(34,217,160,0.1);color:var(--success);border:1px solid rgba(34,217,160,0.2)}
+.producto-nombre{font-family:'Syne',sans-serif;font-weight:700;font-size:20px;margin-bottom:8px;color:var(--text)}
+.producto-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.producto-features{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.feature-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text)}
+.feature-item::before{content:'✓';color:var(--success);font-weight:700;font-size:12px;flex-shrink:0}
+.producto-precio{display:flex;align-items:baseline;gap:6px;margin-bottom:20px}
+.precio-desde{font-size:12px;color:var(--muted)}
+.precio-val{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;letter-spacing:-1px}
+.precio-periodo{font-size:13px;color:var(--muted)}
+.btn-producto{display:block;text-align:center;padding:12px;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;text-decoration:none;transition:all 0.2s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#04070F}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(245,200,66,0.35)}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#04070F}
+.btn-cyan:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(62,207,255,0.35)}
+.btn-purple{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff}
+.btn-purple:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(123,95,255,0.35)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.05)}
+.badge-nuevo{position:absolute;top:16px;right:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#04070F;font-family:'Syne',sans-serif;font-weight:700;font-size:10px;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* CANALES */
+.canales-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:50px}
+.canal-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;transition:all 0.2s;position:relative;overflow:hidden}
+.canal-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;opacity:0;transition:opacity 0.2s}
+.canal-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,0.12)}
+.canal-card:hover::after{opacity:1}
+.canal-card.c-gold::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.canal-card.c-cyan::after{background:linear-gradient(90deg,var(--cyan),transparent)}
+.canal-card.c-purple::after{background:linear-gradient(90deg,var(--purple),transparent)}
+.canal-card.c-green::after{background:linear-gradient(90deg,var(--success),transparent)}
+.canal-icon{font-size:28px;margin-bottom:12px}
+.canal-nombre{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px}
+.canal-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.canal-acceso{font-size:11px;color:var(--muted2);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px}
+.canal-pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:500;margin-right:4px;margin-bottom:4px}
+.pill-gold{background:rgba(245,200,66,0.1);color:var(--gold);border:1px solid rgba(245,200,66,0.2)}
+.pill-cyan{background:rgba(62,207,255,0.1);color:var(--cyan);border:1px solid rgba(62,207,255,0.2)}
+.pill-purple{background:rgba(123,95,255,0.1);color:var(--purple);border:1px solid rgba(123,95,255,0.2)}
+.pill-green{background:rgba(34,217,160,0.1);color:var(--success);border:1px solid rgba(34,217,160,0.2)}
+
+/* ACADEMIAS */
+.academia-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.academia-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px}
+.academia-features{display:flex;flex-direction:column;gap:20px}
+.academia-feature{display:flex;gap:16px;align-items:flex-start}
+.academia-feature-icon{width:44px;height:44px;border-radius:12px;background:rgba(62,207,255,0.08);border:1px solid rgba(62,207,255,0.15);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.academia-feature-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px}
+.academia-feature-desc{font-size:14px;color:var(--muted);line-height:1.6}
+.academia-panel-preview{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.academia-panel-preview::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.preview-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.preview-dot{width:8px;height:8px;border-radius:50%}
+.preview-stat{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.preview-stat-label{font-size:12px;color:var(--muted)}
+.preview-stat-val{font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.preview-stat-val.up{color:var(--success)}
+.preview-stat-val.gold{color:var(--gold)}
+.preview-stat-val.cyan{color:var(--cyan)}
+
+/* GESTOR */
+.gestor-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px}
+.gestor-info{display:flex;flex-direction:column;gap:16px}
+.gestor-step{display:flex;gap:16px;align-items:flex-start}
+.step-num{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--purple),var(--purple2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+.step-content-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px}
+.step-content-desc{font-size:14px;color:var(--muted)}
+.gestor-precios{display:flex;flex-direction:column;gap:10px}
+.precio-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;transition:all 0.15s}
+.precio-row:hover{border-color:rgba(123,95,255,0.3);background:rgba(123,95,255,0.04)}
+.precio-plan{font-size:13px;color:var(--muted)}
+.precio-amount{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)}
+.precio-amount span{font-size:12px;font-weight:400;color:var(--muted);margin-left:2px}
+
+/* CTA FINAL */
+.cta-section{background:linear-gradient(135deg,rgba(62,207,255,0.06) 0%,rgba(123,95,255,0.06) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:100px 32px}
+.cta-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,5vw,56px);letter-spacing:-1.5px;margin-bottom:16px}
+.cta-sub{font-size:17px;color:var(--muted);margin-bottom:40px;font-weight:300}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 32px 30px}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand-name{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-bottom:10px}
+.footer-brand-name span{color:var(--cyan)}
+.footer-brand-desc{font-size:13px;color:var(--muted);line-height:1.7;max-width:280px}
+.footer-col-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:16px;color:var(--text)}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.15s}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;text-align:center;font-size:12px;color:var(--muted2)}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.fade-up{animation:fadeUp 0.6s ease both}
+.delay-1{animation-delay:0.1s}
+.delay-2{animation-delay:0.2s}
+.delay-3{animation-delay:0.3s}
+.delay-4{animation-delay:0.4s}
+
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  section{padding:70px 20px}
+  .hero{padding:100px 20px 60px}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .academia-grid,.gestor-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">A</div>
+    <div class="nav-logo-name">Astro<span>Pips</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#productos">Productos</a>
+    <a href="#canales">Canales VIP</a>
+    <a href="#gestor">Gestor MT5</a>
+    <a href="#academias">Academias</a>
+  </div>
+  <a href="https://t.me/XeniaAssist_bot" target="_blank" class="nav-cta">Empezar ahora →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-glow1"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-glow3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">⚡ Tecnología de trading para traders serios</div>
+    <h1 class="hero-title fade-up delay-1">
+      <span class="line1">Opera el mercado</span>
+      <span class="accent-gold">con precisión</span><br>
+      <span class="accent-cyan">y confianza</span>
+    </h1>
+    <p class="hero-sub fade-up delay-2">Scanners avanzados, señales en tiempo real y comunidades VIP para traders de oro, divisas y sintéticos. Resultados reales, sistema probado.</p>
+    <div class="hero-ctas fade-up delay-3">
+      <a href="https://t.me/MMsoporte_bot" target="_blank" class="btn-primary">Ver productos →</a>
+      <a href="https://t.me/XeniaAssist_bot" target="_blank" class="btn-secondary">Canales VIP gratis 7 días</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="hero-stat"><div class="hero-stat-val"><span>+</span>500</div><div class="hero-stat-label">Traders activos</div></div>
+      <div class="hero-stat"><div class="hero-stat-val"><span>2</span></div><div class="hero-stat-label">Scanners disponibles</div></div>
+      <div class="hero-stat"><div class="hero-stat-val"><span>5</span></div><div class="hero-stat-label">Canales VIP</div></div>
+      <div class="hero-stat"><div class="hero-stat-val"><span>+</span>10</div><div class="hero-stat-label">Academias aliadas</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">XAUUSD</span><span class="ticker-val">2,318.40</span><span class="ticker-pct up">+0.45%</span></div>
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">EURUSD</span><span class="ticker-val">1.0842</span><span class="ticker-pct up">+0.12%</span></div>
+    <div class="ticker-item"><div class="ticker-dot dn"></div><span class="ticker-name">GBPUSD</span><span class="ticker-val">1.2714</span><span class="ticker-pct dn">-0.08%</span></div>
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">Volatility 75</span><span class="ticker-val">6,842.10</span><span class="ticker-pct up">+1.20%</span></div>
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">USDJPY</span><span class="ticker-val">154.82</span><span class="ticker-pct up">+0.31%</span></div>
+    <div class="ticker-item"><div class="ticker-dot dn"></div><span class="ticker-name">XAGUSD</span><span class="ticker-val">27.14</span><span class="ticker-pct dn">-0.22%</span></div>
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">AUDUSD</span><span class="ticker-val">0.6521</span><span class="ticker-pct up">+0.09%</span></div>
+    <!-- duplicado para loop infinito -->
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">XAUUSD</span><span class="ticker-val">2,318.40</span><span class="ticker-pct up">+0.45%</span></div>
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">EURUSD</span><span class="ticker-val">1.0842</span><span class="ticker-pct up">+0.12%</span></div>
+    <div class="ticker-item"><div class="ticker-dot dn"></div><span class="ticker-name">GBPUSD</span><span class="ticker-val">1.2714</span><span class="ticker-pct dn">-0.08%</span></div>
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">Volatility 75</span><span class="ticker-val">6,842.10</span><span class="ticker-pct up">+1.20%</span></div>
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">USDJPY</span><span class="ticker-val">154.82</span><span class="ticker-pct up">+0.31%</span></div>
+    <div class="ticker-item"><div class="ticker-dot dn"></div><span class="ticker-name">XAGUSD</span><span class="ticker-val">27.14</span><span class="ticker-pct dn">-0.22%</span></div>
+    <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">AUDUSD</span><span class="ticker-val">0.6521</span><span class="ticker-pct up">+0.09%</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="container">
+    <div class="section-eyebrow">Nuestros productos</div>
+    <h2 class="section-title">Herramientas para operar<br>con ventaja real</h2>
+    <p class="section-sub">Desde scanners automatizados hasta programas de formación — todo diseñado para traders hispanohablantes.</p>
+
+    <div class="productos-grid">
+
+      <!-- AstroGold -->
+      <div class="producto-card featured">
+        <div class="producto-inner">
+          <div class="producto-icon icon-gold">📊</div>
+          <div class="producto-tag tag-gold">Scanner · Oro</div>
+          <div class="producto-nombre">AstroGold Scanner</div>
+          <div class="producto-desc">El scanner más avanzado para operar XAUUSD. Identifica oportunidades con estrategias CATALYST, ECLIPSE y más — con entrada, SL y hasta 3 TPs listos para ejecutar.</div>
+          <div class="producto-features">
+            <div class="feature-item">Entre 10 y 20 señales diarias</div>
+            <div class="feature-item">Estrategias CATALYST y ECLIPSE</div>
+            <div class="feature-item">Entrada + SL + hasta 3 TPs</div>
+            <div class="feature-item">Acceso al canal Active Equity Gold</div>
+            <div class="feature-item">Compatible con TradingView</div>
+          </div>
+          <div class="producto-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val" style="color:var(--gold)">$200</span>
+            <span class="precio-periodo">USD / 6 meses</span>
+          </div>
+          <a href="https://t.me/MMsoporte_bot" target="_blank" class="btn-producto btn-gold">Obtener AstroGold →</a>
+        </div>
+      </div>
+
+      <!-- AstroFX -->
+      <div class="producto-card cyan-card" style="position:relative">
+        <div class="badge-nuevo">Nuevo</div>
+        <div class="producto-inner">
+          <div class="producto-icon icon-cyan">💱</div>
+          <div class="producto-tag tag-cyan">Scanner · Divisas</div>
+          <div class="producto-nombre">AstroFX Scanner</div>
+          <div class="producto-desc">Scanner de alta precisión para divisas. Opera pares seleccionados con señales automatizadas — la misma tecnología de AstroGold, ahora para el mercado Forex.</div>
+          <div class="producto-features">
+            <div class="feature-item">Señales en pares de divisas clave</div>
+            <div class="feature-item">Alta precisión en entradas</div>
+            <div class="feature-item">Entrada + SL + hasta 3 TPs</div>
+            <div class="feature-item">Acceso al canal AstroFX Premium</div>
+            <div class="feature-item">Compatible con TradingView</div>
+          </div>
+          <div class="producto-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val" style="color:var(--cyan)">$200</span>
+            <span class="precio-periodo">USD / 6 meses</span>
+          </div>
+          <a href="https://t.me/MMsoporte_bot" target="_blank" class="btn-producto btn-cyan">Obtener AstroFX →</a>
+        </div>
+      </div>
+
+      <!-- Money Mentors -->
+      <div class="producto-card purple-card">
+        <div class="producto-inner">
+          <div class="producto-icon icon-purple">🎓</div>
+          <div class="producto-tag tag-purple">Formación</div>
+          <div class="producto-nombre">Money Mentors</div>
+          <div class="producto-desc">El programa que convierte traders principiantes en traders profesionales en 4 meses. 4 sesiones semanales en vivo, acompañamiento personalizado y acceso a canales VIP.</div>
+          <div class="producto-features">
+            <div class="feature-item">4 sesiones en vivo por semana</div>
+            <div class="feature-item">Acompañamiento personalizado</div>
+            <div class="feature-item">Acceso a canales VIP incluido</div>
+            <div class="feature-item">De 0 a trader profesional</div>
+            <div class="feature-item">Comunidad activa de traders</div>
+          </div>
+          <div class="producto-precio">
+            <span class="precio-val" style="color:var(--purple)">$525</span>
+            <span class="precio-periodo">USD · pago único</span>
+          </div>
+          <a href="https://t.me/MMsoporte_bot" target="_blank" class="btn-producto btn-purple">Ver programa →</a>
+        </div>
+      </div>
+
+      <!-- Gestor MT5 preview -->
+      <div class="producto-card">
+        <div class="producto-inner">
+          <div class="producto-icon icon-green">🖥️</div>
+          <div class="producto-tag tag-green">Expert Advisor</div>
+          <div class="producto-nombre">Gestor MT5</div>
+          <div class="producto-desc">Expert Advisor para MetaTrader 5 que gestiona tus operaciones automáticamente. Configura tu estrategia y deja que el Gestor opere por ti con disciplina constante.</div>
+          <div class="producto-features">
+            <div class="feature-item">Instalación en MetaTrader 5</div>
+            <div class="feature-item">Licencia por email personal</div>
+            <div class="feature-item">Hasta 2 terminales simultáneos</div>
+            <div class="feature-item">Soporte técnico incluido</div>
+          </div>
+          <div class="producto-precio">
+            <span class="precio-desde">Desde</span>
+            <span class="precio-val" style="color:var(--success)">$20</span>
+            <span class="precio-periodo">USD / mes</span>
+          </div>
+          <a href="#gestor" class="btn-producto btn-outline">Ver planes →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CANALES VIP -->
+<section id="canales">
+  <div class="container">
+    <div class="section-eyebrow">Canales de señales</div>
+    <h2 class="section-title">5 canales VIP.<br>Un mercado para cada trader.</h2>
+    <p class="section-sub">Señales en tiempo real para oro, divisas y sintéticos. Prueba cualquier canal 7 días gratis sin tarjeta de crédito.</p>
+
+    <div class="canales-grid">
+      <div class="canal-card c-gold">
+        <div class="canal-icon">⭐</div>
+        <div class="canal-nombre">GoldMoney</div>
+        <div class="canal-desc">Señales conservadoras para el mercado del oro. 2-4 señales semanales con alta probabilidad.</div>
+        <div class="canal-acceso">Acceso</div>
+        <div><span class="canal-pill pill-gold">Pago directo</span><span class="canal-pill pill-gold">7 días gratis</span></div>
+      </div>
+      <div class="canal-card c-cyan">
+        <div class="canal-icon">💎</div>
+        <div class="canal-nombre">Active Equity Gold</div>
+        <div class="canal-desc">Canal premium con pre-alertas del Scanner AstroGold. Entre 10 y 20 señales diarias.</div>
+        <div class="canal-acceso">Acceso</div>
+        <div><span class="canal-pill pill-cyan">Scanner AstroGold</span><span class="canal-pill pill-cyan">Exness $500+</span><span class="canal-pill pill-cyan">7 días gratis</span></div>
+      </div>
+      <div class="canal-card c-purple" style="position:relative">
+        <div style="position:absolute;top:12px;right:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#04070F;font-family:'Syne',sans-serif;font-weight:700;font-size:9px;padding:3px 8px;border-radius:10px;text-transform:uppercase">Nuevo</div>
+        <div class="canal-icon">📊</div>
+        <div class="canal-nombre">AstroFX Premium</div>
+        <div class="canal-desc">Señales de divisas con el Scanner AstroFX. Alta precisión en pares seleccionados.</div>
+        <div class="canal-acceso">Acceso</div>
+        <div><span class="canal-pill pill-purple">Scanner AstroFX</span><span class="canal-pill pill-purple">Exness $500+</span><span class="canal-pill pill-purple">7 días gratis</span></div>
+      </div>
+      <div class="canal-card c-cyan">
+        <div class="canal-icon">🔬</div>
+        <div class="canal-nombre">Astro Deriv Premium</div>
+        <div class="canal-desc">Señales para sintéticos en Deriv con efectividad superior al 70%.</div>
+        <div class="canal-acceso">Acceso</div>
+        <div><span class="canal-pill pill-cyan">Pago directo</span><span class="canal-pill pill-cyan">7 días gratis</span></div>
+      </div>
+      <div class="canal-card c-green">
+        <div class="canal-icon">🌐</div>
+        <div class="canal-nombre">Astro Weltrade Premium</div>
+        <div class="canal-desc">Señales precisas para el broker Weltrade con entrada, SL y TPs listos.</div>
+        <div class="canal-acceso">Acceso</div>
+        <div><span class="canal-pill pill-green">Pago directo</span><span class="canal-pill pill-green">7 días gratis</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px">
+      <a href="https://t.me/XeniaAssist_bot" target="_blank" class="btn-primary">Solicitar acceso gratis 7 días →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GESTOR MT5 -->
+<section id="gestor" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-eyebrow">Expert Advisor</div>
+    <h2 class="section-title">Gestor MT5 —<br>Opera con disciplina automática</h2>
+    <p class="section-sub">Instala el Gestor en tu MetaTrader 5 y opera con una estrategia consistente sin depender de decisiones emocionales.</p>
+
+    <div class="gestor-grid">
+      <div class="gestor-info">
+        <div class="gestor-step">
+          <div class="step-num">1</div>
+          <div><div class="step-content-title">Solicita tu licencia</div><div class="step-content-desc">Elige tu plan y obten tu licencia personal vinculada a tu email.</div></div>
+        </div>
+        <div class="gestor-step">
+          <div class="step-num">2</div>
+          <div><div class="step-content-title">Instala en MetaTrader 5</div><div class="step-content-desc">Descarga el archivo .ex5 desde tu panel y cárgalo en MT5. Usa tu email como clave de licencia.</div></div>
+        </div>
+        <div class="gestor-step">
+          <div class="step-num">3</div>
+          <div><div class="step-content-title">El Gestor trabaja por ti</div><div class="step-content-desc">Gestiona tus operaciones automáticamente según la estrategia configurada. Hasta 2 terminales simultáneos.</div></div>
+        </div>
+        <div style="margin-top:10px">
+          <a href="https://t.me/MMsoporte_bot" target="_blank" class="btn-primary">Obtener Gestor MT5 →</a>
+        </div>
+      </div>
+
+      <div class="gestor-precios">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:16px;color:var(--text)">Planes disponibles</div>
+        <div class="precio-row">
+          <span class="precio-plan">1 mes</span>
+          <span class="precio-amount">$20 <span>USD</span></span>
+        </div>
+        <div class="precio-row">
+          <span class="precio-plan">3 meses</span>
+          <span class="precio-amount">$50 <span>USD</span></span>
+        </div>
+        <div class="precio-row">
+          <span class="precio-plan">6 meses</span>
+          <span class="precio-amount">$95 <span>USD</span></span>
+        </div>
+        <div class="precio-row" style="border-color:rgba(123,95,255,0.3);background:rgba(123,95,255,0.04)">
+          <div>
+            <span class="precio-plan">1 año</span>
+            <div style="font-size:10px;color:var(--purple);margin-top:2px;font-weight:600">MEJOR VALOR</div>
+          </div>
+          <span class="precio-amount" style="color:var(--purple)">$170 <span>USD</span></span>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-top:6px;font-size:13px;color:var(--muted)">
+          ✓ Licencia personal por email<br>
+          ✓ Hasta 2 terminales MT5<br>
+          ✓ Verificación automática<br>
+          ✓ Soporte técnico incluido
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACADEMIAS B2B -->
+<section id="academias" class="academia-section">
+  <div class="container">
+    <div class="section-eyebrow">Para academias de trading</div>
+    <h2 class="section-title">Potencia tu academia<br>con tecnología AstroPips</h2>
+    <p class="section-sub">Ofrece nuestros scanners y herramientas a tus estudiantes bajo tu marca. Portal exclusivo para academias aliadas.</p>
+
+    <div class="academia-grid">
+      <div class="academia-features">
+        <div class="academia-feature">
+          <div class="academia-feature-icon">📡</div>
+          <div>
+            <div class="academia-feature-title">Scanners con tu marca</div>
+            <div class="academia-feature-desc">Ofrece AstroGold, AstroFX u otros scanners bajo el nombre de tu academia. Tus estudiantes lo ven como tu producto.</div>
+          </div>
+        </div>
+        <div class="academia-feature">
+          <div class="academia-feature-icon">💰</div>
+          <div>
+            <div class="academia-feature-title">Comisiones por venta</div>
+            <div class="academia-feature-desc">Define tus precios y obtén comisiones por cada activación. Control total desde tu panel exclusivo.</div>
+          </div>
+        </div>
+        <div class="academia-feature">
+          <div class="academia-feature-icon">📊</div>
+          <div>
+            <div class="academia-feature-title">Panel de gestión completo</div>
+            <div class="academia-feature-desc">Solicita activaciones, ve el estado de cada usuario, descarga recursos y gestiona tus licencias Gestor MT5.</div>
+          </div>
+        </div>
+        <div class="academia-feature">
+          <div class="academia-feature-icon">🎓</div>
+          <div>
+            <div class="academia-feature-title">Recursos exclusivos</div>
+            <div class="academia-feature-desc">Accede a materiales, archivos y herramientas que AstroPips asigna específicamente a tu academia.</div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <a href="https://t.me/MMsoporte_bot" target="_blank" class="btn-primary">Quiero ser academia aliada →</a>
+        </div>
+      </div>
+
+      <div class="academia-panel-preview">
+        <div class="preview-header">
+          <div class="preview-dot" style="background:var(--danger)"></div>
+          <div class="preview-dot" style="background:var(--gold);margin-left:4px"></div>
+          <div class="preview-dot" style="background:var(--success);margin-left:4px"></div>
+          <span style="font-size:12px;color:var(--muted);margin-left:10px;font-family:'Syne',sans-serif;font-weight:700">Portal Academia</span>
+        </div>
+        <div class="preview-stat">
+          <span class="preview-stat-label">Scanners activos</span>
+          <span class="preview-stat-val up">12 usuarios</span>
+        </div>
+        <div class="preview-stat">
+          <span class="preview-stat-label">Gestor MT5</span>
+          <span class="preview-stat-val cyan">5 licencias</span>
+        </div>
+        <div class="preview-stat">
+          <span class="preview-stat-label">Saldo pendiente scanner</span>
+          <span class="preview-stat-val gold">$240.00</span>
+        </div>
+        <div class="preview-stat">
+          <span class="preview-stat-label">Saldo pendiente gestor</span>
+          <span class="preview-stat-val gold">$60.00</span>
+        </div>
+        <div style="background:rgba(62,207,255,0.06);border:1px solid rgba(62,207,255,0.15);border-radius:8px;padding:12px;margin-top:10px;font-size:12px;color:var(--muted)">
+          📁 3 recursos disponibles para descarga<br>
+          📡 2 scanners asignados: AstroGold, AstroFX
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="cta-title">Empieza hoy.<br><span style="color:var(--cyan)">7 días gratis.</span></h2>
+    <p class="cta-sub">Sin tarjeta de crédito. Sin compromisos. Solo accede y comprueba por qué más de 500 traders confían en AstroPips.</p>
+    <div class="cta-btns">
+      <a href="https://t.me/XeniaAssist_bot" target="_blank" class="btn-primary" style="font-size:16px;padding:16px 36px">Solicitar acceso gratis →</a>
+      <a href="https://t.me/MMsoporte_bot" target="_blank" class="btn-secondary" style="font-size:16px;padding:16px 36px">Ver todos los productos</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Astro<span>Pips</span></div>
+      <div class="footer-brand-desc">Comunidad de traders hispanohablantes enfocada en el mercado del oro, divisas y sintéticos. Tecnología y señales para traders serios.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Productos</div>
+      <div class="footer-links">
+        <a href="#">AstroGold Scanner</a>
+        <a href="#">AstroFX Scanner</a>
+        <a href="#">Gestor MT5</a>
+        <a href="#">Money Mentors</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Canales VIP</div>
+      <div class="footer-links">
+        <a href="#">GoldMoney</a>
+        <a href="#">Active Equity Gold</a>
+        <a href="#">AstroFX Premium</a>
+        <a href="#">Astro Deriv Premium</a>
+        <a href="#">Astro Weltrade Premium</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 AstroPips · MoneyMentors.pro · Todos los derechos reservados · El trading implica riesgo. Los resultados pasados no garantizan resultados futuros.
+  </div>
+</footer>
+
+</body>
+</html>
