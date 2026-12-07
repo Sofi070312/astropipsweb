@@ -191,6 +191,34 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 32p
 .footer-links a:hover{color:var(--text)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:24px;text-align:center;font-size:12px;color:var(--muted2)}
 
+
+/* GRATISFX + ELIGE COMO OPERAR */
+.gfx-section{background:linear-gradient(135deg,rgba(34,217,160,0.05),rgba(62,207,255,0.04));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.gfx-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;margin-top:50px}
+.gfx-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,217,160,0.1);border:1px solid rgba(34,217,160,0.25);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--success);text-transform:uppercase;letter-spacing:1px;margin-bottom:18px}
+.gfx-steps{display:flex;flex-direction:column;gap:14px;margin:26px 0 30px}
+.gfx-step{display:flex;gap:14px;align-items:flex-start}
+.gfx-step-num{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--success),#16a87a);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#04070F;flex-shrink:0}
+.gfx-step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.gfx-step-desc{font-size:13px;color:var(--muted)}
+.btn-green{background:linear-gradient(135deg,var(--success),#16a87a);color:#04070F;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;padding:14px 32px;border-radius:10px;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(34,217,160,0.35)}
+.gfx-card{background:var(--surface);border:1px solid rgba(34,217,160,0.2);border-radius:16px;padding:26px;position:relative;overflow:hidden}
+.gfx-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--success),var(--cyan))}
+.gfx-card-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.gfx-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--success),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#04070F}
+.gfx-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.gfx-chip{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--text)}
+.gfx-note{font-size:11px;color:var(--muted2);margin-top:14px;line-height:1.6}
+.modo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
+.modo-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all 0.25s}
+.modo-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,0.12)}
+.modo-card .modo-icon{font-size:28px;margin-bottom:14px}
+.modo-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:19px;margin-bottom:8px}
+.modo-card p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.modo-link{font-size:13px;font-weight:600;text-decoration:none}
+.modo-nota{margin-top:24px;text-align:center;font-size:14px;color:var(--muted)}
+
 /* DIVIDER */
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0}
 
@@ -210,7 +238,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 32p
   section{padding:70px 20px}
   .hero{padding:100px 20px 60px}
   .hero-stats{gap:24px;flex-wrap:wrap}
-  .academia-grid,.gestor-grid{grid-template-columns:1fr}
+  .academia-grid,.gestor-grid,.gfx-grid,.modo-grid{grid-template-columns:1fr}
   .footer-inner{grid-template-columns:1fr}
 }
 </style>
@@ -224,6 +252,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 32p
     <div class="nav-logo-name">Astro<span>Pips</span></div>
   </a>
   <div class="nav-links">
+    <a href="#gratisfx">GratisFX</a>
     <a href="#productos">Productos</a>
     <a href="#canales">Canales VIP</a>
     <a href="#gestor">Gestor MT5</a>
@@ -251,6 +280,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 32p
     <div class="hero-ctas fade-up delay-3">
       <a href="https://t.me/MMsoporte_bot" target="_blank" class="btn-primary">Ver productos →</a>
       <a href="https://t.me/XeniaAssist_bot" target="_blank" class="btn-secondary">Canales VIP gratis 7 días</a>
+      <a href="https://www.gratisfx.com" target="_blank" rel="noopener" class="btn-secondary" style="border-color:rgba(34,217,160,0.35);color:var(--success)">Señales gratis · GratisFX →</a>
     </div>
     <div class="hero-stats fade-up delay-4">
       <div class="hero-stat"><div class="hero-stat-val"><span>+</span>500</div><div class="hero-stat-label">Traders activos</div></div>
@@ -281,6 +311,71 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 32p
     <div class="ticker-item"><div class="ticker-dot up"></div><span class="ticker-name">AUDUSD</span><span class="ticker-val">0.6521</span><span class="ticker-pct up">+0.09%</span></div>
   </div>
 </div>
+
+<!-- GRATISFX -->
+<section id="gratisfx" class="gfx-section">
+  <div class="container">
+    <div class="section-eyebrow" style="color:var(--success)">Empieza gratis</div>
+    <h2 class="section-title">¿Quieres probar primero?<br>Conoce <span style="color:var(--success)">GratisFX</span></h2>
+    <p class="section-sub">GratisFX es un proyecto independiente que usa la tecnología AstroPips: señales gratis de oro, divisas, bolsa y crypto en un canal de Telegram.</p>
+
+    <div class="gfx-grid">
+      <div>
+        <div class="gfx-badge">Proyecto aliado · Señales gratis</div>
+        <div class="gfx-steps">
+          <div class="gfx-step"><div class="gfx-step-num">1</div><div><div class="gfx-step-title">Crea tu cuenta</div><div class="gfx-step-desc">En el broker aliado de GratisFX.</div></div></div>
+          <div class="gfx-step"><div class="gfx-step-num">2</div><div><div class="gfx-step-title">Fondea tu cuenta</div><div class="gfx-step-desc">Con el saldo que quieras operar.</div></div></div>
+          <div class="gfx-step"><div class="gfx-step-num">3</div><div><div class="gfx-step-title">Recibe tu acceso gratis</div><div class="gfx-step-desc">Al canal de Telegram con las señales.</div></div></div>
+        </div>
+        <a href="https://www.gratisfx.com" target="_blank" rel="noopener" class="btn-green">Ir a GratisFX →</a>
+        <div class="gfx-note">El acceso gratis requiere abrir y fondear una cuenta con el broker aliado. Verifica que el servicio esté disponible en tu país.</div>
+      </div>
+
+      <div class="gfx-card">
+        <div class="gfx-card-head">
+          <div class="gfx-avatar">V</div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">Valentina</div>
+            <div style="font-size:12px;color:var(--muted)">Asistente · Canal de señales GratisFX</div>
+          </div>
+        </div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.7">Señales para operar el mercado que más te guste, directo a tu Telegram.</div>
+        <div class="gfx-chips">
+          <span class="gfx-chip">🥇 Oro</span><span class="gfx-chip">💱 Divisas</span><span class="gfx-chip">📈 Bolsa</span><span class="gfx-chip">₿ Crypto</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ELIGE COMO OPERAR -->
+<section id="elige">
+  <div class="container">
+    <div class="section-eyebrow">Tú decides</div>
+    <h2 class="section-title">Señales, scanner o ambos.<br>Cada uno se compra por separado.</h2>
+    <p class="section-sub">No necesitas uno para tener el otro. Elige según cómo quieras operar.</p>
+
+    <div class="modo-grid">
+      <div class="modo-card">
+        <div class="modo-icon">📡</div>
+        <h3>Canales de señales</h3>
+        <p>Recibe las señales listas en Telegram y opera siguiéndolas. Puedes empezar gratis con GratisFX o probar 7 días un canal VIP.</p>
+        <a href="#canales" class="modo-link" style="color:var(--cyan)">Ver canales VIP →</a>
+      </div>
+      <div class="modo-card">
+        <div class="modo-icon">📊</div>
+        <h3>Scanner (AstroGold / AstroFX)</h3>
+        <p>Para personalizar tu operativa y ser más selectivo con las señales que decides tomar. Se adquiere de forma independiente a los canales.</p>
+        <a href="#productos" class="modo-link" style="color:var(--gold)">Ver scanners →</a>
+      </div>
+    </div>
+    <div class="modo-nota">¿Dudas sobre cuál te conviene? <a href="https://t.me/MMsoporte_bot" target="_blank" style="color:var(--cyan);text-decoration:none;font-weight:600">Escríbenos y te ayudamos a elegir →</a></div>
+  </div>
+</section>
+
+<div class="divider"></div>
 
 <!-- PRODUCTOS -->
 <section id="productos">
@@ -604,6 +699,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 32p
         <a href="#">AstroFX Scanner</a>
         <a href="#">Gestor MT5</a>
         <a href="#">Money Mentors</a>
+        <a href="https://www.gratisfx.com" target="_blank" rel="noopener">GratisFX (señales gratis)</a>
       </div>
     </div>
     <div>
